@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart India Waste Management</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background:
+                radial-gradient(circle at top left, #dcfce7, transparent 35%),
+                linear-gradient(135deg, #f0fdf4, #ecfdf5);
+            color: #14532d;
+        }
+
+        .container-card {
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid rgba(16, 185, 129, 0.12);
+            border-radius: 24px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+            padding: 28px;
+            transition: 0.3s ease;
+        }
+
+        .container-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.10);
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #059669, #047857);
+            color: white;
+            font-weight: 700;
+            padding: 12px 20px;
+            border-radius: 14px;
+            transition: 0.25s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(5, 150, 105, 0.25);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .icon {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+        }
+
+        .hero {
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(6, 78, 59, 0.97),
+                    rgba(5, 150, 105, 0.94)
+                );
+            color: white;
+            border-radius: 30px;
+            padding: 45px 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(6, 78, 59, 0.25);
+        }
+
+        .hero::before,
+        .hero::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .hero::before {
+            width: 250px;
+            height: 250px;
+            top: -100px;
+            right: -80px;
+        }
+
+        .hero::after {
+            width: 180px;
+            height: 180px;
+            bottom: -90px;
+            left: -60px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .metric-card {
+            padding: 22px;
+            border-radius: 20px;
+            text-align: center;
+            transition: 0.25s ease;
+        }
+
+        .metric-card:hover {
+            transform: scale(1.02);
+        }
+
+        .product-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 22px;
+            border-radius: 20px;
+            text-align: center;
+            transition: 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: #86efac;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        #map-container,
+        #vehicle-map-container {
+            position: relative;
+            height: 280px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        #map-container {
+            background:
+                linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px),
+                linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px),
+                #dbeafe;
+            background-size: 45px 45px;
+        }
+
+        #vehicle-map-container {
+            background:
+                linear-gradient(135deg, #d1fae5, #bfdbfe);
+        }
+
+        .road {
+            position: absolute;
+            background: rgba(255,255,255,.8);
+            border-radius: 20px;
+        }
+
+        .road.horizontal {
+            width: 100%;
+            height: 24px;
+            top: 52%;
+        }
+
+        .road.vertical {
+            height: 100%;
+            width: 24px;
+            left: 42%;
+        }
+
+        .map-pin {
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 3px solid white;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 4px 12px rgba(0,0,0,.25);
+            animation: pulse 1.8s infinite;
+            z-index: 5;
+            cursor: pointer;
+        }
+
+        .pin-biomethanization {
+            background: #f59e0b;
+        }
+
+        .pin-wtoe {
+            background: #ef4444;
+        }
+
+        .pin-recycling {
+            background: #3b82f6;
+        }
+
+        .pin-scrap {
+            background: #10b981;
+        }
+
+        .vehicle-icon {
+            position: absolute;
+            font-size: 2.3rem;
+            transform: translate(-50%, -50%);
+            transition: all 1s linear;
+            z-index: 10;
+            filter: drop-shadow(0 4px 5px rgba(0,0,0,.2));
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background: #22c55e;
+            border-radius: 50%;
+            display: inline-block;
+            animation: blink 1.5s infinite;
+        }
+
+        .message-box {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-weight: 700;
+            padding: 14px 22px;
+            border-radius: 999px;
+            box-shadow: 0 10px 30px rgba(0,0,0,.2);
+            z-index: 100;
+            transition: .3s ease;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .progress-wrapper {
+            height: 10px;
+            background: #e5e7eb;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, #10b981, #059669);
+            border-radius: 999px;
+            transition: width .5s ease;
+        }
+
+        .nav-link {
+            color: #166534;
+            font-weight: 600;
+            transition: .2s ease;
+        }
+
+        .nav-link:hover {
+            color: #059669;
+        }
+
+        .floating-action {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: #059669;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(5,150,105,.3);
+            cursor: pointer;
+            z-index: 90;
+            transition: .25s ease;
+        }
+
+        .floating-action:hover {
+            transform: scale(1.08);
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            50% {
+                transform: translate(-50%, -50%) scale(1.18);
+            }
+
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        @keyframes blink {
+            0%,100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: .3;
+            }
+        }
+
+        @media(max-width: 640px) {
+            .container-card {
+                padding: 20px;
+                border-radius: 20px;
+            }
+
+            .hero {
+                padding: 35px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="max-w-6xl mx-auto px-4 py-6">
+
+    <!-- NAVIGATION -->
+    <nav class="bg-white/90 backdrop-blur-md rounded-2xl shadow-sm px-5 py-4 mb-6 flex flex-wrap items-center justify-between gap-4 sticky top-4 z-40">
+
+        <div class="font-extrabold text-xl text-emerald-700">
+            🌱 SmartWaste
+        </div>
+
+        <div class="flex flex-wrap gap-5 text-sm">
+            <a href="#metrics" class="nav-link">Dashboard</a>
+            <a href="#training" class="nav-link">Training</a>
+            <a href="#report" class="nav-link">Report</a>
+            <a href="#map" class="nav-link">Facilities</a>
+            <a href="#vehicle-section" class="nav-link">Tracking</a>
+            <a href="#store" class="nav-link">Store</a>
+            <a href="#incentives" class="nav-link">Rewards</a>
+        </div>
+
+    </nav>
+
+
+    <!-- HERO -->
+    <header class="hero mb-8">
+
+        <div class="hero-content">
+
+            <div class="inline-flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full text-sm mb-5">
+                <span class="status-dot"></span>
+                Smart Waste Ecosystem Active
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl font-extrabold mb-5 leading-tight">
+                Smart India Waste Management
+            </h1>
+
+            <p class="text-white/85 max-w-2xl text-lg leading-relaxed">
+                A digital system to track, monitor, report and manage
+                waste from source to disposal while encouraging
+                community participation and responsible waste handling.
+            </p>
+
+            <div class="flex flex-wrap gap-3 mt-7">
+
+                <a href="#report"
+                   class="bg-white text-emerald-800 font-bold px-6 py-3 rounded-xl hover:bg-emerald-50 transition">
+                    Report Waste
+                </a>
+
+                <a href="#training"
+                   class="border border-white/40 text-white font-bold px-6 py-3 rounded-xl hover:bg-white/10 transition">
+                    Start Training
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <main class="space-y-6">
+
+
+        <!-- DAILY METRICS -->
+        <section id="metrics" class="container-card">
+
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+
+                <div>
+                    <h2 class="text-2xl font-extrabold text-green-700">
+                        Daily Waste Metrics
+                    </h2>
+
+                    <p class="text-gray-500 text-sm">
+                        Simulated national waste management indicators
+                    </p>
+                </div>
+
+                <div class="text-sm text-gray-500">
+                    Updated: <span id="last-updated"></span>
+                </div>
+
+            </div>
+
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+
+                <div class="metric-card bg-blue-50 text-blue-700">
+
+                    <div id="treated-waste-metric"
+                         class="text-4xl font-extrabold">
+                        54%
+                    </div>
+
+                    <p class="mt-1">
+                        Treated Waste
+                    </p>
+
+                </div>
+
+
+                <div class="metric-card bg-red-50 text-red-700">
+
+                    <div id="untreated-waste-metric"
+                         class="text-4xl font-extrabold">
+                        24%
+                    </div>
+
+                    <p class="mt-1">
+                        Untreated Waste
+                    </p>
+
+                </div>
+
+
+                <div class="metric-card bg-gray-50 text-gray-700">
+
+                    <div id="uncounted-waste-metric"
+                         class="text-4xl font-extrabold">
+                        22%
+                    </div>
+
+                    <p class="mt-1">
+                        Uncounted Waste
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <h3 class="text-xl font-bold text-green-700 mt-8 mb-4">
+                Solid Waste Processing Facilities
+            </h3>
+
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+
+                <div class="bg-gray-50 rounded-xl p-5 text-center">
+                    <div class="text-3xl font-extrabold">249</div>
+                    <p class="text-gray-500 text-sm mt-1">
+                        Waste-to-Energy Plants
+                    </p>
+                </div>
+
+                <div class="bg-gray-50 rounded-xl p-5 text-center">
+                    <div class="text-3xl font-extrabold">819</div>
+                    <p class="text-gray-500 text-sm mt-1">
+                        Biomass Power Plants
+                    </p>
+                </div>
+
+                <div class="bg-gray-50 rounded-xl p-5 text-center">
+                    <div class="text-3xl font-extrabold">
+                        50.8 Lakhs
+                    </div>
+                    <p class="text-gray-500 text-sm mt-1">
+                        Small Biogas Plants
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRAINING -->
+        <section id="training"
+                 class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+
+            <!-- CITIZEN TRAINING -->
+            <div class="container-card">
+
+                <div class="text-4xl mb-3">👨‍👩‍👧‍👦</div>
+
+                <h2 class="text-2xl font-extrabold text-green-700 mb-3">
+                    Citizen Training
+                </h2>
+
+                <p id="training-content"
+                   class="text-gray-600 mb-5 leading-relaxed">
+
+                    Mandatory training to ensure every citizen is
+                    a responsible waste generator. Learn about source
+                    segregation, composting and recycling.
+
+                </p>
+
+                <div class="progress-wrapper mb-5">
+                    <div id="training-progress"
+                         class="progress-bar"></div>
+                </div>
+
+                <div class="text-sm text-gray-500 mb-4">
+                    Progress:
+                    <span id="training-percent">0%</span>
+                </div>
+
+                <button id="train-btn"
+                        class="btn-primary w-full">
+                    Start Training
+                </button>
+
+            </div>
+
+
+            <!-- WORKER TRAINING -->
+            <div class="container-card">
+
+                <div class="text-4xl mb-3">🦺</div>
+
+                <h2 class="text-2xl font-extrabold text-green-700 mb-3">
+                    Worker Training
+                </h2>
+
+                <p id="worker-training-content"
+                   class="text-gray-600 mb-5 leading-relaxed">
+
+                    Specialized training for waste management workers
+                    on safety protocols, hazardous materials and
+                    machinery operation.
+
+                </p>
+
+                <div class="progress-wrapper mb-5">
+                    <div id="worker-training-progress"
+                         class="progress-bar"></div>
+                </div>
+
+                <div class="text-sm text-gray-500 mb-4">
+                    Progress:
+                    <span id="worker-training-percent">0%</span>
+                </div>
+
+                <button id="worker-train-btn"
+                        class="btn-primary w-full">
+                    Start Training
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- REPORT -->
+        <section id="report"
+                 class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+
+            <div class="container-card">
+
+                <div class="text-4xl mb-3">
+                    📸
+                </div>
+
+                <h2 class="text-2xl font-extrabold text-green-700 mb-3">
+                    See Waste, Send Photo
+                </h2>
+
+                <p class="text-gray-600 mb-5">
+                    Empower the community to report illegal dumping
+                    sites using geo-tagged photos.
+                </p>
+
+
+                <form id="report-form"
+                      class="space-y-4">
+
+                    <div>
+
+                        <label class="block text-sm font-semibold mb-2">
+                            Waste Photo
+                        </label>
+
+                        <input
+                            id="waste-photo"
+                            type="file"
+                            accept="image/*"
+                            class="w-full text-gray-600 bg-gray-100 rounded-xl p-3"
+                            required>
+
+                    </div>
+
+
+                    <div>
+
+                        <label class="block text-sm font-semibold mb-2">
+                            Description
+                        </label>
+
+                        <textarea
+                            id="description"
+                            class="w-full h-28 p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none"
+                            placeholder="Describe the dumping site..."
+                            required></textarea>
+
+                    </div>
+
+
+                    <div id="location-info"
+                         class="hidden bg-emerald-50 text-emerald-700 p-3 rounded-xl text-sm">
+                    </div>
+
+
+                    <button type="button"
+                            id="location-btn"
+                            class="w-full border-2 border-emerald-600 text-emerald-700 font-bold py-3 rounded-xl hover:bg-emerald-50">
+                        📍 Get My Location
+                    </button>
+
+
+                    <button type="submit"
+                            class="btn-primary w-full">
+                        Submit Report
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- DASHBOARD -->
+            <div class="container-card">
+
+                <div class="text-4xl mb-3">
+                    📊
+                </div>
+
+                <h2 class="text-2xl font-extrabold text-green-700 mb-3">
+                    Monitoring Dashboard
+                </h2>
+
+                <p class="text-gray-600 mb-6">
+                    Real-time metrics for Green Champions to monitor
+                    waste management progress.
+                </p>
+
+
+                <div class="grid grid-cols-2 gap-4">
+
+                    <div class="bg-emerald-50 text-emerald-700 p-5 rounded-xl text-center">
+
+                        <div id="segregation-rate"
+                             class="text-4xl font-extrabold">
+                            0%
+                        </div>
+
+                        <p class="text-sm mt-1">
+                            Segregation Rate
+                        </p>
+
+                    </div>
+
+
+                    <div class="bg-blue-50 text-blue-700 p-5 rounded-xl text-center">
+
+                        <div id="reports-filed"
+                             class="text-4xl font-extrabold">
+                            0
+                        </div>
+
+                        <p class="text-sm mt-1">
+                            Reports Filed
+                        </p>
+
+                    </div>
+
+
+                    <div class="bg-amber-50 text-amber-700 p-5 rounded-xl text-center">
+
+                        <div id="active-vehicles"
+                             class="text-4xl font-extrabold">
+                            12
+                        </div>
+
+                        <p class="text-sm mt-1">
+                            Active Vehicles
+                        </p>
+
+                    </div>
+
+
+                    <div class="bg-purple-50 text-purple-700 p-5 rounded-xl text-center">
+
+                        <div id="citizen-points"
+                             class="text-4xl font-extrabold">
+                            850
+                        </div>
+
+                        <p class="text-sm mt-1">
+                            Community Points
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FACILITIES MAP -->
+        <section id="map"
+                 class="container-card">
+
+            <div class="flex flex-wrap justify-between gap-3 mb-4">
+
+                <div>
+
+                    <div class="text-4xl mb-2">
+                        🗺️
+                    </div>
+
+                    <h2 class="text-2xl font-extrabold text-green-700">
+                        Facilities & Services Map
+                    </h2>
+
+                    <p class="text-gray-600">
+                        Locate waste management facilities.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div id="map-container">
+
+                <div class="road horizontal"></div>
+                <div class="road vertical"></div>
+
+            </div>
+
+
+            <div class="mt-5 flex flex-wrap gap-5 text-sm font-semibold">
+
+                <div class="flex items-center gap-2">
+                    <span class="w-4 h-4 rounded-full bg-amber-500"></span>
+                    Biomethanization
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <span class="w-4 h-4 rounded-full bg-red-500"></span>
+                    W-to-E Plant
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <span class="w-4 h-4 rounded-full bg-blue-500"></span>
+                    Recycling Center
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <span class="w-4 h-4 rounded-full bg-emerald-500"></span>
+                    Scrap Shop
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- VEHICLE TRACKING -->
+        <section id="vehicle-section" class="container-card">
+
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
+
+                <div>
+
+                    <div class="text-4xl mb-2">
+                        🚛
+                    </div>
+
+                    <h2 class="text-2xl font-extrabold text-green-700">
+                        Live Vehicle Tracking
+                    </h2>
+
+                    <p class="text-gray-600">
+                        Track the nearest waste collection vehicle.
+                    </p>
+
+                </div>
+
+                <div class="bg-emerald-50 text-emerald-700 px-4 py-2 rounded-full text-sm font-bold">
+
+                    <span class="status-dot"></span>
+                    Vehicle Online
+
+                </div>
+
+            </div>
+
+
+            <div id="vehicle-map-container">
+
+                <div class="road horizontal"></div>
+                <div class="road vertical"></div>
+
+                <div id="vehicle"
+                     class="vehicle-icon"
+                     style="top:10%;left:10%;">
+                    🚛
+                </div>
+
+            </div>
+
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-5">
+
+                <div class="bg-gray-50 p-4 rounded-xl">
+                    <p class="text-sm text-gray-500">
+                        Vehicle ID
+                    </p>
+                    <p class="font-bold">
+                        SW-104
+                    </p>
+                </div>
+
+                <div class="bg-gray-50 p-4 rounded-xl">
+                    <p class="text-sm text-gray-500">
+                        Status
+                    </p>
+                    <p class="font-bold text-emerald-600">
+                        Collecting
+                    </p>
+                </div>
+
+                <div class="bg-gray-50 p-4 rounded-xl">
+                    <p class="text-sm text-gray-500">
+                        Estimated Arrival
+                    </p>
+                    <p id="eta"
+                       class="font-bold">
+                        8 minutes
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- STORE -->
+        <section id="store"
+                 class="container-card">
+
+            <div class="text-center mb-7">
+
+                <div class="text-4xl mb-2">
+                    🛒
+                </div>
+
+                <h2 class="text-2xl font-extrabold text-green-700">
+                    Waste Utilities Store
+                </h2>
+
+                <p class="text-gray-600 mt-2">
+                    Purchase essential waste management tools.
+                </p>
+
+            </div>
+
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+
+
+                <!-- DRY BIN -->
+                <div class="product-card">
+
+                    <div class="text-6xl mb-4">
+                        🗑️
+                    </div>
+
+                    <h3 class="font-extrabold text-lg text-gray-800">
+                        Dry Waste Bin
+                    </h3>
+
+                    <p class="text-sm text-gray-500 my-3">
+                        For plastics, paper, metals and glass.
+                    </p>
+
+                    <div class="text-xl font-extrabold text-emerald-700 mb-4">
+                        ₹499
+                    </div>
+
+                    <button
+                        class="btn-primary buy-btn w-full"
+                        data-product="Dry Waste Bin">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+
+                <!-- WET BIN -->
+                <div class="product-card">
+
+                    <div class="text-6xl mb-4">
+                        🍎
+                    </div>
+
+                    <h3 class="font-extrabold text-lg text-gray-800">
+                        Wet Waste Bin
+                    </h3>
+
+                    <p class="text-sm text-gray-500 my-3">
+                        For kitchen waste and food scraps.
+                    </p>
+
+                    <div class="text-xl font-extrabold text-emerald-700 mb-4">
+                        ₹449
+                    </div>
+
+                    <button
+                        class="btn-primary buy-btn w-full"
+                        data-product="Wet Waste Bin">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+
+                <!-- COMPOST KIT -->
+                <div class="product-card">
+
+                    <div class="text-6xl mb-4">
+                        🌱
+                    </div>
+
+                    <h3 class="font-extrabold text-lg text-gray-800">
+                        Compost Kit
+                    </h3>
+
+                    <p class="text-sm text-gray-500 my-3">
+                        Everything needed for home composting.
+                    </p>
+
+                    <div class="text-xl font-extrabold text-emerald-700 mb-4">
+                        ₹799
+                    </div>
+
+                    <button
+                        class="btn-primary buy-btn w-full"
+                        data-product="Compost Kit">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="mt-6 bg-emerald-50 p-5 rounded-2xl flex flex-wrap items-center justify-between gap-4">
+
+                <div>
+
+                    <p class="font-bold text-emerald-800">
+                        Shopping Cart
+                    </p>
+
+                    <p id="cart-items"
+                       class="text-sm text-emerald-600">
+                        0 items
+                    </p>
+
+                </div>
+
+                <div class="font-extrabold text-xl text-emerald-800">
+                    ₹<span id="cart-total">0</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INCENTIVES -->
+        <section id="incentives" class="container-card">
+
+            <div class="text-4xl mb-3">
+                🏆
+            </div>
+
+            <h2 class="text-2xl font-extrabold text-green-700 mb-3">
+                Incentive Program
+            </h2>
+
+            <p class="text-gray-600 mb-6">
+                Earn reward points for responsible waste management
+                contributions.
+            </p>
+
+
+            <div class="bg-lime-50 rounded-2xl p-6 flex flex-wrap items-center justify-between gap-5">
+
+                <div>
+
+                    <div id="reward-points"
+                         class="text-5xl font-extrabold text-lime-700">
+                        0
+                    </div>
+
+                    <p class="text-lime-700">
+                        Reward Points
+                    </p>
+
+                </div>
+
+
+                <button id="redeem-btn"
+                        class="btn-primary">
+                    🎁 Redeem Rewards
+                </button>
+
+            </div>
+
+
+            <button id="earn-btn"
+                    class="btn-primary w-full mt-5">
+                ⭐ Earn 50 Points
+            </button>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="text-center py-10">
+
+            <div class="text-3xl mb-3">
+                🌱
+            </div>
+
+            <h3 class="font-extrabold text-green-800 text-xl">
+                Smart India Waste Management
+            </h3>
+
+            <p class="text-gray-500 text-sm mt-2">
+                Technology for a cleaner and greener India.
+            </p>
+
+            <p class="text-gray-400 text-xs mt-4">
+                © 2026 SmartWaste Initiative
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- FLOATING BUTTON -->
+<div class="floating-action"
+     onclick="window.scrollTo({top:0,behavior:'smooth'})"
+     title="Back to top">
+    ↑
+</div>
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+
+
+    /* ================================
+       ELEMENTS
+    ================================= */
+
+    const trainBtn =
+        document.getElementById("train-btn");
+
+    const trainingContent =
+        document.getElementById("training-content");
+
+    const trainingProgress =
+        document.getElementById("training-progress");
+
+    const trainingPercent =
+        document.getElementById("training-percent");
+
+
+    const workerTrainBtn =
+        document.getElementById("worker-train-btn");
+
+    const workerTrainingContent =
+        document.getElementById("worker-training-content");
+
+    const workerTrainingProgress =
+        document.getElementById("worker-training-progress");
+
+    const workerTrainingPercent =
+        document.getElementById("worker-training-percent");
+
+
+    const reportForm =
+        document.getElementById("report-form");
+
+    const locationBtn =
+        document.getElementById("location-btn");
+
+    const locationInfo =
+        document.getElementById("location-info");
+
+
+    const segregationRate =
+        document.getElementById("segregation-rate");
+
+    const reportsFiled =
+        document.getElementById("reports-filed");
+
+
+    const mapContainer =
+        document.getElementById("map-container");
+
+
+    const vehicle =
+        document.getElementById("vehicle");
+
+
+    const eta =
+        document.getElementById("eta");
+
+
+    const buyBtns =
+        document.querySelectorAll(".buy-btn");
+
+
+    const cartItems =
+        document.getElementById("cart-items");
+
+    const cartTotal =
+        document.getElementById("cart-total");
+
+
+    const rewardPointsElement =
+        document.getElementById("reward-points");
+
+    const earnPointsBtn =
+        document.getElementById("earn-btn");
+
+    const redeemRewardsBtn =
+        document.getElementById("redeem-btn");
+
+
+    /* ================================
+       DATA
+    ================================= */
+
+    let rewardPoints = 0;
+
+    let cartCount = 0;
+
+    let cartPrice = 0;
+
+
+    const productPrices = {
+        "Dry Waste Bin": 499,
+        "Wet Waste Bin": 449,
+        "Compost Kit": 799
+    };
+
+
+    /* ================================
+       LAST UPDATED
+    ================================= */
+
+    document.getElementById("last-updated").textContent =
+        new Date().toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+
+
+    /* ================================
+       CITIZEN TRAINING
+    ================================= */
+
+    let currentStep = 0;
+
+
+    const trainingSteps = [
+
+        {
+            title: "Step 1: Introduction",
+            content:
+                "Understand the three types of waste: dry, wet and domestic hazardous. Correct segregation is the first and most important step."
+        },
+
+        {
+            title: "Step 2: Composting",
+            content:
+                "Learn how to make compost at home using a simple kit. Turn wet waste into valuable fertilizer for your garden."
+        },
+
+        {
+            title: "Step 3: Recycling & Re-use",
+            content:
+                "Discover how to re-use plastics and other materials. Learn what materials can be recycled and how to prepare them."
+        },
+
+        {
+            title: "Step 4: Final Quiz",
+            content:
+                "Test your knowledge to complete the training. A passing score will certify you as a responsible Waste Generator."
+        }
+
+    ];
+
+
+    trainBtn.addEventListener("click", () => {
+
+        if (currentStep < trainingSteps.length) {
+
+            const step =
+                trainingSteps[currentStep];
+
+            trainingContent.innerHTML = `
+                <h3 class="font-bold text-lg mb-1">
+                    ${step.title}
+                </h3>
+
+                <p>
+                    ${step.content}
+                </p>
+            `;
+
+            currentStep++;
+
+            const progress =
+                (currentStep / trainingSteps.length) * 100;
+
+            trainingProgress.style.width =
+                progress + "%";
+
+            trainingPercent.textContent =
+                Math.round(progress) + "%";
+
+
+            trainBtn.textContent =
+                currentStep === trainingSteps.length
+                    ? "Complete Training"
+                    : "Next Step";
+
+        } else {
+
+            trainingContent.innerHTML = `
+                <h3 class="font-bold text-lg text-emerald-700 mb-1">
+                    🎉 Training Complete!
+                </h3>
+
+                <p>
+                    You are now a certified Waste Generator.
+                    Keep our country clean!
+                </p>
+            `;
+
+            trainBtn.disabled = true;
+
+        }
+
+    });
+
+
+    /* ================================
+       WORKER TRAINING
+    ================================= */
+
+    let currentWorkerStep = 0;
+
+
+    const workerTrainingSteps = [
+
+        {
+            title: "Step 1: Safety & Handling",
+            content:
+                "Learn essential safety protocols for handling different waste types, including hazardous materials."
+        },
+
+        {
+            title: "Step 2: Machinery Operation",
+            content:
+                "Learn how to operate waste collection and sorting machinery efficiently while minimizing downtime."
+        },
+
+        {
+            title: "Step 3: Route Optimization",
+            content:
+                "Use live vehicle tracking to plan optimized collection routes for better fuel efficiency and faster service."
+        },
+
+        {
+            title: "Step 4: Advanced Recycling",
+            content:
+                "Learn advanced sorting and processing techniques to maximize recyclable material recovery."
+        }
+
+    ];
+
+
+    workerTrainBtn.addEventListener("click", () => {
+
+        if (currentWorkerStep < workerTrainingSteps.length) {
+
+            const step =
+                workerTrainingSteps[currentWorkerStep];
+
+            workerTrainingContent.innerHTML = `
+                <h3 class="font-bold text-lg mb-1">
+                    ${step.title}
+                </h3>
+
+                <p>
+                    ${step.content}
+                </p>
+            `;
+
+            currentWorkerStep++;
+
+            const progress =
+                (currentWorkerStep / workerTrainingSteps.length) * 100;
+
+            workerTrainingProgress.style.width =
+                progress + "%";
+
+            workerTrainingPercent.textContent =
+                Math.round(progress) + "%";
+
+
+            workerTrainBtn.textContent =
+                currentWorkerStep === workerTrainingSteps.length
+                    ? "Complete Training"
+                    : "Next Step";
+
+        } else {
+
+            workerTrainingContent.innerHTML = `
+                <h3 class="font-bold text-lg text-emerald-700 mb-1">
+                    🎉 Training Complete!
+                </h3>
+
+                <p>
+                    You are now a certified Waste Management Worker.
+                    Thank you for your service!
+                </p>
+            `;
+
+            workerTrainBtn.disabled = true;
+
+        }
+
+    });
+
+
+    /* ================================
+       GEOLOCATION
+    ================================= */
+
+    let userLatitude = null;
+    let userLongitude = null;
+
+
+    function getLocation() {
+
+        if (!navigator.geolocation) {
+
+            locationInfo.textContent =
+                "Geolocation is not supported by your browser.";
+
+            locationInfo.classList.remove("hidden");
+
+            return;
+
+        }
+
+
+        locationInfo.textContent =
+            "Getting your location...";
+
+        locationInfo.classList.remove("hidden");
+
+
+        navigator.geolocation.getCurrentPosition(
+
+            position => {
+
+                userLatitude =
+                    position.coords.latitude;
+
+                userLongitude =
+                    position.coords.longitude;
+
+
+                locationInfo.innerHTML = `
+                    📍 Location detected:
+                    <strong>
+                        ${userLatitude.toFixed(5)},
+                        ${userLongitude.toFixed(5)}
+                    </strong>
+                `;
+
+            },
+
+            () => {
+
+                locationInfo.textContent =
+                    "Location access denied. Please enable location permission.";
+
+            },
+
+            {
+                enableHighAccuracy: true,
+                timeout: 10000
+            }
+
+        );
+
+    }
+
+
+    locationBtn.addEventListener(
+        "click",
+        getLocation
+    );
+
+
+    /* ================================
+       REPORT FORM
+    ================================= */
+
+    reportForm.addEventListener(
+        "submit",
+        event => {
+
+            event.preventDefault();
+
+
+            const file =
+                document.getElementById("waste-photo").files[0];
+
+            const description =
+                document.getElementById("description").value.trim();
+
+
+            if (!file || !description) {
+
+                showMessage(
+                    "Please upload a photo and add a description.",
+                    "red"
+                );
+
+                return;
+
+            }
+
+
+            if (userLatitude === null) {
+
+                getLocation();
+
+            }
+
+
+            const current =
+                parseInt(reportsFiled.textContent) || 0;
+
+            reportsFiled.textContent =
+                current + 1;
+
+
+            showMessage(
+                "✅ Waste report submitted successfully!",
+                "green"
+            );
+
+
+            reportForm.reset();
+
+        }
+
+    );
+
+
+    /* ================================
+       MAP FACILITIES
+    ================================= */
+
+    const facilities = [
+
+        {
+            type: "biomethanization",
+            x: "20%",
+            y: "40%",
+            name: "Biomethanization Plant"
+        },
+
+        {
+            type: "wtoe",
+            x: "60%",
+            y: "70%",
+            name: "Waste-to-Energy Plant"
+        },
+
+        {
+            type: "recycling",
+            x: "80%",
+            y: "25%",
+            name: "Recycling Center"
+        },
+
+        {
+            type: "scrap",
+            x: "45%",
+            y: "55%",
+            name: "Scrap Shop"
+        },
+
+        {
+            type: "recycling",
+            x: "15%",
+            y: "80%",
+            name: "Recycling Center"
+        }
+
+    ];
+
+
+    facilities.forEach(facility => {
+
+        const pin =
+            document.createElement("div");
+
+        pin.className =
+            `map-pin pin-${facility.type}`;
+
+        pin.style.left =
+            facility.x;
+
+        pin.style.top =
+            facility.y;
+
+        pin.title =
+            facility.name;
+
+        mapContainer.appendChild(pin);
+
+    });
+
+
+    /* ================================
+       LIVE VEHICLE TRACKING
+    ================================= */
+
+    let vehicleX = 10;
+
+    let vehicleY = 10;
+
+    let directionX = 1;
+
+    let directionY = 1;
+
+
+    setInterval(() => {
+
+        vehicleX += directionX * 2;
+
+        vehicleY += directionY * 1.5;
+
+
+        if (vehicleX >= 90 || vehicleX <= 10) {
+
+            directionX *= -1;
+
+        }
+
+
+        if (vehicleY >= 90 || vehicleY <= 10) {
+
+            directionY *= -1;
+
+        }
+
+
+        vehicle.style.left =
+            vehicleX + "%";
+
+        vehicle.style.top =
+            vehicleY + "%";
+
+
+        const randomETA =
+            Math.floor(Math.random() * 8) + 4;
+
+        eta.textContent =
+            randomETA + " minutes";
+
+    }, 1000);
+
+
+    /* ================================
+       DASHBOARD ANIMATION
+    ================================= */
+
+    function animateValue(
+        element,
+        start,
+        end,
+        duration,
+        suffix = ""
+    ) {
+
+        let startTimestamp = null;
+
+
+        function step(timestamp) {
+
+            if (!startTimestamp) {
+
+                startTimestamp =
+                    timestamp;
+
+            }
+
+
+            const progress =
+                Math.min(
+                    (timestamp - startTimestamp) / duration,
+                    1
+                );
+
+
+            const value =
+                Math.floor(
+                    progress * (end - start) + start
+                );
+
+
+            element.textContent =
+                value + suffix;
+
+
+            if (progress < 1) {
+
+                requestAnimationFrame(step);
+
+            }
+
+        }
+
+
+        requestAnimationFrame(step);
+
+    }
+
+
+    animateValue(
+        segregationRate,
+        0,
+        75,
+        1800,
+        "%"
+    );
+
+
+    animateValue(
+        reportsFiled,
+        0,
+        56,
+        1800
+    );
+
+
+    /* ================================
+       CART
+    ================================= */
+
+    buyBtns.forEach(button => {
+
+        button.addEventListener(
+            "click",
+            () => {
+
+                const product =
+                    button.dataset.product;
+
+                const price =
+                    productPrices[product] || 0;
+
+
+                cartCount++;
+
+                cartPrice += price;
+
+
+                cartItems.textContent =
+                    cartCount +
+                    (cartCount === 1
+                        ? " item"
+                        : " items");
+
+
+                cartTotal.textContent =
+                    cartPrice.toLocaleString("en-IN");
+
+
+                showMessage(
+                    `${product} added to cart!`,
+                    "green"
+                );
+
+            }
+        );
+
+    });
+
+
+    /* ================================
+       REWARD SYSTEM
+    ================================= */
+
+    earnPointsBtn.addEventListener(
+        "click",
+        () => {
+
+            const points =
+                50;
+
+            rewardPoints +=
+                points;
+
+
+            rewardPointsElement.textContent =
+                rewardPoints;
+
+
+            showMessage(
+                `⭐ +${points} points earned!`,
+                "green"
+            );
+
+        }
+    );
+
+
+    redeemRewardsBtn.addEventListener(
+        "click",
+        () => {
+
+            if (rewardPoints >= 100) {
+
+                rewardPoints = 0;
+
+                rewardPointsElement.textContent =
+                    rewardPoints;
+
+
+                showMessage(
+                    "🎁 Rewards redeemed successfully!",
+                    "blue"
+                );
+
+            } else {
+
+                showMessage(
+                    `Need at least 100 points. You have ${rewardPoints}.`,
+                    "red"
+                );
+
+            }
+
+        }
+    );
+
+
+    /* ================================
+       MESSAGE SYSTEM
+    ================================= */
+
+    function showMessage(
+        text,
+        type = "green"
+    ) {
+
+        const message =
+            document.createElement("div");
+
+
+        message.className =
+            "message-box";
+
+
+        if (type === "red") {
+
+            message.style.background =
+                "#dc2626";
+
+        } else if (type === "blue") {
+
+            message.style.background =
+                "#2563eb";
+
+        } else {
+
+            message.style.background =
+                "#059669";
+
+        }
+
+
+        message.textContent =
+            text;
+
+
+        document.body.appendChild(
+            message
+        );
+
+
+        setTimeout(() => {
+
+            message.style.opacity =
+                "0";
+
+            message.style.transform =
+                "translate(-50%, 20px)";
+
+        }, 2200);
+
+
+        setTimeout(() => {
+
+            message.remove();
+
+        }, 2600);
+
+    }
+
+
+});
+
+</script>
+
+</body>
+</html>

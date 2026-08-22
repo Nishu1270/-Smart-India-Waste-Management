@@ -1,0 +1,113 @@
+/* ==========================================================================
+   BHARAT SMART WASTE - STYLES & ANIMATIONS
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: radial-gradient(circle at top left, #ecfdf5, transparent 40%),
+              radial-gradient(circle at bottom right, #f0fdf4, transparent 40%),
+              #f8fafc;
+  color: #064e3b;
+  overflow-x: hidden;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #a7f3d0;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6ee7b7;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Map Heights */
+#facility-leaflet-map {
+  height: 440px;
+  width: 100%;
+  border-radius: 0.75rem;
+  z-index: 10;
+}
+
+#vehicle-mini-map {
+  height: 300px;
+  width: 100%;
+  border-radius: 0.75rem;
+  z-index: 10;
+}
+
+/* Cards & Interactions */
+.container-card {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(16, 185, 129, 0.15);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(6, 78, 59, 0.05);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.container-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 35px rgba(6, 78, 59, 0.08);
+}
+
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(6, 78, 59, 0.1);
+}
+
+/* Sidebar Active Nav */
+.nav-item-active {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 15px rgba(5, 150, 105, 0.35) !important;
+}
+
+/* Certificate Print */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-certificate-modal,
+  #printable-certificate-modal * {
+    visibility: visible;
+  }
+  #printable-certificate-modal {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: auto;
+    background: transparent !important;
+    padding: 0 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
